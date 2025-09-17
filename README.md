@@ -1,6 +1,9 @@
-OST /api/products
+🛒 Products API
+📌 API Methodlari
+➕ Yangi maxsulot qo‘shish
 
-Body (JSON):
+POST http://localhost:5000/api/products
+
 {
   "name": "Nike Air Max",
   "price": 150,
@@ -8,118 +11,29 @@ Body (JSON):
   "size": "42"
 }
 
-Response:
-{
-  "message": "Maxsulot qo'shildi ✅",
-  "product": {
-    "id": 1,
-    "name": "Nike Air Max",
-    "price": 150,
-    "quantity": 10,
-    "size": "42",
-    "status": "available"
-  }
-}
-
-📋 Hamma maxsulotlarni olish
-
-GET /api/products
-
-Response:
-[
-  {
-    "id": 1,
-    "name": "Nike Air Max",
-    "price": 150,
-    "quantity": 10,
-    "size": "42",
-    "status": "available"
-  }
-]
-
 ❌ Maxsulotni o‘chirish
 
-DELETE /api/products/:id
-
-Example:
-DELETE /api/products/1
-
-Response:
-{
-  "message": "Maxsulot o‘chirildi ❌",
-  "result": {
-    "deletedID": 1
-  }
-}
+DELETE http://localhost:5000/api/products/:id
+(id URL orqali yuboriladi)
 
 ✅ Sotildi deb belgilash
 
-PUT /api/products/:id/sell
-
-Example:
-PUT /api/products/1/sell
-
-Response:
-{
-  "message": "Maxsulot sotildi ✅",
-  "result": {
-    "updatedID": 1,
-    "status": "sold"
-  }
-}
+PUT http://localhost:5000/api/products/:id/sell
+(id URL orqali yuboriladi)
 
 🔄 Qaytarildi deb belgilash
 
-PUT /api/products/:id/return
+PUT http://localhost:5000/api/products/:id/return
+(id URL orqali yuboriladi)
 
-Example:
-PUT /api/products/1/return
+📋 Hamma maxsulotlarni olish
 
-Response:
-{
-  "message": "Maxsulot qaytarildi 🔄",
-  "result": {
-    "updatedID": 1,
-    "status": "returned"
-  }
-}
+GET http://localhost:5000/api/products
 
 🛍️ Sotilgan maxsulotlarni olish
 
-GET /api/products/sold
-
-Response:
-[
-  {
-    "id": 2,
-    "name": "Adidas Superstar",
-    "price": 120,
-    "quantity": 5,
-    "size": "41",
-    "status": "sold"
-  }
-]
+GET http://localhost:5000/api/products/sold
 
 📦 Qaytarilgan maxsulotlarni olish
 
-GET /api/products/returned
-
-Response:
-[
-  {
-    "id": 3,
-    "name": "Puma Suede",
-    "price": 100,
-    "quantity": 2,
-    "size": "40",
-    "status": "returned"
-  }
-]
-
-🛠️ Tools
-
-Node.js
-
-Express.js
-
-SQLite3
+GET http://localhost:5000/api/products/returned
