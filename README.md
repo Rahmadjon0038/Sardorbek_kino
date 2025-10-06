@@ -37,3 +37,4 @@ GET http://localhost:5000/api/products/sold
 📦 Qaytarilgan maxsulotlarni olish
 
 GET http://localhost:5000/api/products/returned
+# Sardorbek_kino

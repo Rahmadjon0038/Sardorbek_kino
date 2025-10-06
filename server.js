@@ -5,15 +5,18 @@ const app = express();
 app.use(express.json())
 app.use(cors())
 
+// Database jadvallarini yaratish
+const MovieModel = require('./models/dataModels');
+MovieModel.createTable();
+
 // ------------- Auth router -----------
 const authRouter = require('./router/authRouter');
 app.use('/api/auth', authRouter)
 
+// ------------- Movie router -----------
+const movieRouter = require('./router/movieRouter');
+app.use('/api/movies', movieRouter)
 
-// ------------- Product router -----------
-
-const productrouter = require('./router/ProductRouter');
-app.use('/api', productrouter)
 
 
 app.get('/', (req, res) => {
